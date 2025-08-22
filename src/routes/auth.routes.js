@@ -9,6 +9,7 @@ const router = Router();
 // Auth routes
 router.post('/register', validate(registerSchema), controller.register);  // Register new user
 router.post('/login', validate(loginSchema), controller.login);           // Login user
+router.post('/logout', authenticate, controller.logout);                  // Logout user (protected)
 router.get('/profile', authenticate, controller.profile);                 // Get user profile (protected)
 
 export default router; 

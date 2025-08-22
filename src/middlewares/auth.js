@@ -1,7 +1,8 @@
 import jwt from 'jsonwebtoken';
+import { TokenBlacklist } from '../../models/index.js';
 
 // Middleware untuk verifikasi JWT token
-export const authenticate = (req, res, next) => {
+export const authenticate = async (req, res, next) => {
   try {
     // Get token from header
     const authHeader = req.headers.authorization;
@@ -14,6 +15,18 @@ export const authenticate = (req, res, next) => {
 
     // Extract token
     const token = authHeader.substring(7); // Remove 'Bearer ' prefix
+
+    // Check if token is blacklisted
+    const blacklistedToken = await TokenBlacklist.findOne({
+      where: { token: token }
+    });
+
+    if (blacklistedToken) {
+      return res.status(401).json({
+        success: false,
+        message: 'Token has been invalidated'
+      });
+    }
 
     // Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
