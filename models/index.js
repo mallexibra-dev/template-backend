@@ -26,9 +26,9 @@ const User = userModel(sequelize, Sequelize.DataTypes);
 const Category = categoryModel(sequelize, Sequelize.DataTypes);
 const Product = productModel(sequelize, Sequelize.DataTypes);
 
-// Set up relationships
-Category.hasMany(Product, { foreignKey: 'categoryId' });
-Product.belongsTo(Category, { foreignKey: 'categoryId' });
+// Set up relationships dengan alias yang konsisten
+Category.hasMany(Product, { foreignKey: 'categoryId', as: 'products' });
+Product.belongsTo(Category, { foreignKey: 'categoryId', as: 'category' });
 
 // Export everything
 export { User, Category, Product, sequelize };
