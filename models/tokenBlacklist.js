@@ -1,9 +1,9 @@
 export default (sequelize, DataTypes) => {
   const TokenBlacklist = sequelize.define('TokenBlacklist', {
     id: {
-      type: DataTypes.UUID,
-      defaultValue: DataTypes.UUIDV4,
-      primaryKey: true
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true
     },
     token: {
       type: DataTypes.TEXT,
@@ -11,7 +11,7 @@ export default (sequelize, DataTypes) => {
       unique: true
     },
     userId: {
-      type: DataTypes.UUID,
+      type: DataTypes.INTEGER,
       allowNull: false,
       field: 'user_id'
     },

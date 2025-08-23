@@ -10,6 +10,8 @@ export const validate = (schema) => {
       
       next();
     } catch (error) {
+      console.error('Validation error:', error);
+      
       // Handle Zod validation errors
       if (error?.issues && Array.isArray(error.issues)) {
         return res.status(400).json({
@@ -31,7 +33,12 @@ export const validate = (schema) => {
         });
       }
       
-      next(error);
+      // Handle any other errors
+      console.error('Unexpected validation error:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Internal server error during validation'
+      });
     }
   };
 }; 
